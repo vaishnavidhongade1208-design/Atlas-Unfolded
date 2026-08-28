@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ATLAS UNFOLDED</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f7f2;
+            color: #10251d;
+        }
+
+        /* ================= HEADER ================= */
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 18px 7%;
+            background: #b0cfb3;
+            color: #10251d;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            z-index: 1000;
+            box-shadow: 0 3px 15px #0002;
+        }
+
+        header h2 {
+            color: #10251d;
+            font-size: 24px;
+            letter-spacing: 1px;
+        }
+
+        header span {
+            color: #7aa832;
+        }
+
+        /* ================= NAVIGATION ================= */
+
+        nav {
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            color: #10251d;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #7aa832;
+        }
+
+        /* ================= BUTTON ================= */
+
+        .btn {
+            display: inline-block;
+            background: #a8e063;
+            color: #10251d;
+            padding: 12px 22px;
+            border-radius: 25px;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #7aa832;
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        /* ================= HERO ================= */
+
+        .hero {
+            height: 100vh;
+            min-height: 650px;
+            color: white;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            text-align: center;
+            padding: 8%;
+
+            background:
+                linear-gradient(#0005, #0005),
+                url("https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1600&q=80")
+                center / cover;
+        }
+
+        .hero-content {
+            max-width: 850px;
+        }
+
+        .hero p:first-child {
+            font-size: 18px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .hero h1 {
+            font-size: 60px;
+            line-height: 1.1;
+            margin: 18px 0;
+            color: white;
+            text-shadow: 2px 2px 8px #0008;
+        }
+
+        .hero .description {
+            font-size: 18px;
+            margin-bottom: 25px;
+            color: white;
+        }
+
+        /* ================= SECTIONS ================= */
+
+        section {
+            padding: 90px 7%;
+            text-align: center;
+        }
+
+        section > h2 {
+            font-size: 38px;
+            margin-bottom: 40px;
+            color: #10251d;
+        }
+
+        /* ================= DESTINATION CARDS ================= */
+
+        .cards,
+        .packages {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            background: white;
+            width: 300px;
+            padding-bottom: 25px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px #0002;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px #0003;
+        }
+
+        .card img {
+            width: 100%;
+            height: 190px;
+            object-fit: cover;
+        }
+
+        .card h3 {
+            margin: 18px 15px 8px;
+            font-size: 24px;
+            color: #10251d;
+        }
+
+        .card p {
+            margin: 10px 15px 18px;
+            color: #555;
+        }
+
+        /* ================= PACKAGES ================= */
+
+        .dark {
+            background: #10251d;
+            color: white;
+        }
+
+        .dark h2 {
+            color: white;
+        }
+
+        .packages div {
+            background: white;
+            color: #222;
+            padding: 30px;
+            width: 260px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px #0003;
+            transition: 0.3s;
+        }
+
+        .packages div:hover {
+            transform: translateY(-8px);
+        }
+
+        .packages h3 {
+            margin: 12px 0;
+            font-size: 23px;
+        }
+
+        .packages b {
+            color: #5b9132;
+            font-size: 25px;
+        }
+
+        .packages p {
+            margin-top: 12px;
+            color: #555;
+        }
+
+        /* ================= ABOUT ================= */
+
+        .about {
+            background: #e8f3df;
+        }
+
+        .about p {
+            margin: 15px 0;
+            font-size: 18px;
+        }
+
+        .stats {
+            margin-top: 25px;
+            font-weight: bold;
+            color: #355f27;
+        }
+
+        /* ================= BOOKING ================= */
+
+        .booking {
+            background: #f5f7f2;
+        }
+
+        .booking form {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .booking input,
+        .booking select {
+            width: 220px;
+            padding: 13px;
+            margin: 8px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .booking input:focus,
+        .booking select:focus {
+            outline: none;
+            border-color: #7aa832;
+        }
+
+        .booking .btn {
+            margin: 10px;
+        }
+
+        /* ================= FOOTER ================= */
+
+        footer {
+            background: #243d30;
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        footer span {
+            color: #a8e063;
+        }
+
+        footer p {
+            margin-top: 12px;
+        }
+
+        /* ================= MOBILE ================= */
+
+        @media (max-width: 700px) {
+
+            header {
+                padding: 15px 5%;
+            }
+
+            header h2 {
+                font-size: 18px;
+            }
+
+            nav {
+                display: none;
+            }
+
+            header .btn {
+                padding: 9px 15px;
+                font-size: 13px;
+            }
+
+            .hero {
+                min-height: 600px;
+                padding: 20px;
+            }
+
+            .hero h1 {
+                font-size: 42px;
+            }
+
+            .hero p:first-child {
+                font-size: 14px;
+            }
+
+            .hero .description {
+                font-size: 15px;
+            }
+
+            section {
+                padding: 70px 5%;
+            }
+
+            section > h2 {
+                font-size: 30px;
+            }
+
+            .card {
+                width: 100%;
+                max-width: 350px;
+            }
+
+            .packages div {
+                width: 100%;
+                max-width: 350px;
+            }
+
+            .booking input,
+            .booking select {
+                width: 90%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ================= HEADER ================= -->
+
+    <header>
+
+        <h2>
+            ATLAS<span>UNFOLDED</span>
+        </h2>
+
+        <nav class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#destinations">Destinations</a>
+            <a href="#packages">Packages</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+        </nav>
+
+        <a class="btn" href="#booking">
+            Book Now
+        </a>
+
+    </header>
+
+
+    <!-- ================= HERO ================= -->
+
+    <section id="home" class="hero">
+
+        <div class="hero-content">
+
+            <p>EXPLORE • DREAM • TRAVEL</p>
+
+            <h1>
+                Discover Your<br>
+                Next Adventure
+            </h1>
+
+            <p class="description">
+                Explore beautiful places and create unforgettable memories.
+            </p>
+
+            <a class="btn" href="#destinations">
+                Explore Now →
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= DESTINATIONS ================= -->
+
+    <section id="destinations">
+
+        <h2>Popular Destinations</h2>
+
+        <div class="cards">
+
+            <div class="card">
+
+                <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=600&q=80"
+                    alt="Bali">
+
+                <h3>Bali</h3>
+
+                <p>
+                    Beaches • Nature • Adventure
+                </p>
+
+                <a class="btn" href="#booking">
+                    Book Now
+                </a>
+
+            </div>
+
+
+            <div class="card">
+
+                <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=600&q=80"
+                    alt="Paris">
+
+                <h3>Paris</h3>
+
+                <p>
+                    Romance • Art • Culture
+                </p>
+
+                <a class="btn" href="#booking">
+                    Book Now
+                </a>
+
+            </div>
+
+
+            <div class="card">
+
+                <img src="https://images.unsplash.com/photo-1527668752968-14dc70a27c95?auto=format&fit=crop&w=600&q=80"
+                    alt="Switzerland">
+
+                <h3>Switzerland</h3>
+
+                <p>
+                    Mountains • Lakes • Snow
+                </p>
+
+                <a class="btn" href="#booking">
+                    Book Now
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= PACKAGES ================= -->
+
+    <section id="packages" class="dark">
+
+        <h2>Travel Packages</h2>
+
+        <div class="packages">
+
+            <div>
+                🌿
+
+                <h3>Basic</h3>
+
+                <b>₹9,999</b>
+
+                <p>
+                    3 Days • Hotel • Breakfast
+                </p>
+            </div>
+
+
+            <div>
+                ✈️
+
+                <h3>Premium</h3>
+
+                <b>₹19,999</b>
+
+                <p>
+                    5 Days • Hotel • Tours
+                </p>
+            </div>
+
+
+            <div>
+                💎
+
+                <h3>Luxury</h3>
+
+                <b>₹39,999</b>
+
+                <p>
+                    7 Days • 5-Star • VIP
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= ABOUT ================= -->
+
+    <section id="about" class="about">
+
+        <h2>Why ATLAS UNFOLDED?</h2>
+
+        <p>
+            We make your journey easy, exciting and memorable.
+        </p>
+
+        <p class="stats">
+            🌍 120+ Destinations
+            &nbsp;&nbsp; ⭐ 4.9/5 Rating
+            &nbsp;&nbsp; ❤️ 25K+ Travelers
+        </p>
+
+    </section>
+
+
+    <!-- ================= BOOKING ================= -->
+
+    <section id="booking" class="booking">
+
+        <h2>Book Your Trip</h2>
+
+        <form>
+
+            <input
+                type="text"
+                placeholder="Your Name"
+                required
+            >
+
+            <input
+                type="email"
+                placeholder="Email"
+                required
+            >
+
+            <select required>
+
+                <option value="">
+                    Select Destination
+                </option>
+
+                <option>
+                    Bali
+                </option>
+
+                <option>
+                    Paris
+                </option>
+
+                <option>
+                    Switzerland
+                </option>
+
+            </select>
+
+            <input
+                type="date"
+                required
+            >
+
+            <br>
+
+            <button
+                type="submit"
+                class="btn">
+                Confirm Booking
+            </button>
+
+        </form>
+
+    </section>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer id="contact">
+
+        <h2>
+            ATLAS<span>UNFOLDED</span>
+        </h2>
+
+        <p>
+            📞 +91 98765 43210
+            |
+            ✉ atlasunfolded@gmail.com
+        </p>
+
+        <p>
+            © 2026 ATLAS UNFOLDED |
+            Explore the World 🌎
+        </p>
+
+    </footer>
+
+</body>
+
+</html>
